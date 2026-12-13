@@ -1,0 +1,505 @@
+/*
+  Free Trials Finder styles
+  -------------------------
+  Plain CSS. No preprocessor and no framework.
+
+  The page is written mobile-first: the rules at the top are what a phone
+  uses. The @media block near the bottom only adds the side-by-side layout
+  once the window is wide enough.
+
+  Colors live in one place (:root) so a later edit does not hunt through
+  the file. Names that start with -- are custom properties, like constants.
+*/
+
+:root {
+  --bg: #f3efe6;
+  --ink: #1c1915;
+  --muted: #4a453c;
+  --line: #e0d6c6;
+  --card: #fffdf8;
+  --header: #14352a;
+  --header-text: #f7f3ea;
+  --gold: #c4923e;
+  --accent: #1b6244;
+  --chip: #efe8da;
+  --danger-bg: #f8efe6;
+}
+
+/* Include padding inside width, so a 100% wide input does not spill sideways. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* Keep the browser from jumping the page when a tall list becomes short. */
+  scrollbar-gutter: stable;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2rem;
+  letter-spacing: -0.02em;
+}
+
+/* The centered column. min() picks the smaller of 1080px and the screen. */
+.wrap {
+  width: min(1080px, calc(100% - 2rem));
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.site-header {
+  background: var(--header);
+  color: var(--header-text);
+  border-bottom: 4px solid var(--gold);
+  padding: 1.15rem 0 1rem;
+}
+
+.subhead {
+  margin: 0.45rem 0 0;
+  font-size: 1.05rem;
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.35rem;
+  margin: 0.55rem 0 0;
+  color: #e7dfd0;
+  font-size: 0.95rem;
+}
+
+/* The dot stays at the end of a phrase, so a wrapped line does not start with "·". */
+.stats span:not(:last-child)::after {
+  content: " ·";
+}
+
+.layout {
+  padding: 1.25rem 0 2.5rem;
+}
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.9rem;
+}
+
+.panel-label {
+  margin: 0 0 0.55rem;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.view,
+.clear,
+.provider-link {
+  font: inherit;
+  cursor: pointer;
+}
+
+.view {
+  border: 1px solid #cfc4b2;
+  background: var(--bg);
+  color: var(--ink);
+  border-radius: 999px;
+  min-height: 2.5rem;
+  padding: 0.35rem 0.8rem;
+}
+
+.view[aria-pressed="true"] {
+  background: var(--header);
+  border-color: var(--header);
+  color: var(--header-text);
+}
+
+.field {
+  display: block;
+  margin-top: 0.7rem;
+}
+
+/*
+  Phone: category and sort share a row so the first offer card
+  still fits on the opening screen. The wide-screen block below
+  stacks them inside the narrow sidebar.
+*/
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  align-items: end;
+  margin-top: 0.7rem;
+}
+
+.pair .field {
+  margin-top: 0;
+  min-width: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.7rem;
+}
+
+.actions .switch,
+.actions .clear {
+  margin-top: 0;
+}
+
+.actions .clear {
+  width: auto;
+  flex: 0 0 auto;
+  padding: 0 0.75rem;
+}
+
+.field span {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+input,
+select {
+  font: inherit;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid #cfc4b2;
+  border-radius: 8px;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.65rem;
+}
+
+/* A visible ring when someone tabs to a control. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.switch {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.switch span {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.switch input {
+  width: 1.15rem;
+  height: 1.15rem;
+  min-height: 0;
+  accent-color: var(--accent);
+  padding: 0;
+}
+
+.clear {
+  min-height: 2.75rem;
+  border-radius: 8px;
+  border: 1px solid #cfc4b2;
+  background: transparent;
+  color: var(--ink);
+}
+
+.results-head h2 {
+  margin: 0.9rem 0 0.25rem;
+  font-size: 1.45rem;
+}
+
+.view-note,
+.count {
+  margin: 0.2rem 0 0;
+}
+
+.view-note {
+  color: var(--muted);
+}
+
+.count {
+  font-weight: 600;
+  margin-bottom: 0.85rem;
+}
+
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 12px;
+  padding: 0.95rem 1rem 1rem;
+}
+
+/* Best picks use the gold edge so they stay recognizable in the full list. */
+.card.is-best {
+  border-left-color: var(--gold);
+}
+
+.category {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.badge {
+  margin: 0;
+  flex: 0 0 auto;
+  border-radius: 999px;
+  padding: 0.15rem 0.55rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.badge-no {
+  background: #e5f4ec;
+  color: #0d5136;
+}
+
+.badge-yes {
+  background: #f8efe4;
+  color: #6e3d0c;
+}
+
+.badge-typical {
+  background: #e7eef6;
+  color: #243952;
+}
+
+.service {
+  margin: 0.45rem 0 0;
+  font-size: 1.28rem;
+}
+
+.service-link {
+  color: var(--ink);
+  text-underline-offset: 3px;
+}
+
+.service-link:hover {
+  color: var(--accent);
+}
+
+.best-tag {
+  display: inline-block;
+  margin: 0.35rem 0 0;
+  color: #7a5a1e;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.length-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 0.75rem;
+  margin-top: 0.45rem;
+}
+
+.length {
+  margin: 0;
+  color: var(--header);
+}
+
+.days-num {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.85rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.length-phrase,
+.after,
+.catch,
+.verified {
+  margin: 0.35rem 0 0;
+}
+
+.length-phrase {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.after {
+  color: var(--ink);
+}
+
+.catch {
+  color: #3a352e;
+}
+
+.card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.9rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.verified {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.provider-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 8px;
+  background: var(--header);
+  color: var(--header-text);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.provider-link:hover {
+  background: #1d4a3a;
+}
+
+.message {
+  margin: 0.5rem 0 0;
+  padding: 0.8rem 0.9rem;
+  background: var(--danger-bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 1.25rem 0 2rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.site-footer p {
+  margin: 0.4rem 0 0;
+}
+
+.site-footer p:first-child {
+  margin-top: 0;
+  color: var(--ink);
+}
+
+/* Long service names wrap instead of widening the page. */
+.service,
+.catch,
+.after,
+.length-phrase {
+  overflow-wrap: break-word;
+}
+
+/*
+  Wide screens: filters in a left column, offers on the right.
+  860px is enough room for a 260px panel plus a readable card.
+*/
+@media (min-width: 860px) {
+  h1 {
+    font-size: 2.5rem;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .pair {
+    display: block;
+  }
+
+  .pair .field + .field {
+    margin-top: 0.7rem;
+  }
+
+  .actions {
+    display: block;
+  }
+
+  .actions .clear {
+    width: 100%;
+    margin-top: 0.7rem;
+  }
+
+  .panel {
+    position: sticky;
+    top: 1rem;
+  }
+
+  .views {
+    flex-direction: column;
+  }
+
+  .view {
+    width: 100%;
+    border-radius: 8px;
+    text-align: left;
+  }
+
+  .results-head h2 {
+    margin-top: 0;
+  }
+}
+
+/*
+  On a phone the provider button takes the whole row so it is easy to tap.
+  The verified date stays above it.
+*/
+@media (max-width: 520px) {
+  .provider-link {
+    flex: 1 1 100%;
+  }
+}
